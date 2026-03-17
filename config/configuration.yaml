@@ -1,0 +1,43 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    mobile_base_controller:
+      type: omni_wheel_drive_controller/OmniWheelDriveController
+
+    imu_sensor_broadcaster:
+      type: imu_sensor_broadcaster/IMUSensorBroadcaster
+
+joint_state_broadcaster:
+  ros__parameters:
+    publish_rate: 50
+imu_sensor_broadcaster:
+  ros__parameters:
+    sensor_name: base_imu_sensor
+    frame_id: base_imu_link
+    publish_rate: 50
+mobile_base_controller:
+  ros__parameters:
+    # Per docs: anti-clockwise order, starting from the first wheel at wheel_offset from +X.
+    wheel_names:
+      - wheel_front_left_joint
+      - wheel_front_right_joint
+      - wheel_rear_left_joint
+      - wheel_rear_right_joint
+    
+    # Dùng 2 tham số riêng biệt này thay vì wheel_offset
+    wheel_offset: 0.7408
+    # wheel_offset: -0.615
+    robot_radius: 0.3307
+
+    wheel_radius: 0.0762
+    # base_radius: 0.33
+
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    enable_odom_tf: true
+    cmd_vel_timeout: 0.5
